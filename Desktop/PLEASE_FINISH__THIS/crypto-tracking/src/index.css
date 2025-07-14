@@ -5,9 +5,10 @@
 }
 
 body {
-    background-color: blueviolet;
+    background-color: rgb(196, 196, 196);
 }
 
 .wrapper {
-    background-color: blue;
+    background-color: rgb(160, 121, 248);
+    min-height: 300px;
 }

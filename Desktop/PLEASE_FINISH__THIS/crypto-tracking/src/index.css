@@ -9,6 +9,6 @@ body {
 }
 
 .wrapper {
-    background-color: rgb(160, 121, 248);
+    /*background-color: rgb(160, 121, 248);*/
     min-height: 300px;
 }

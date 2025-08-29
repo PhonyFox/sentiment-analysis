@@ -3,6 +3,7 @@ import string
 from typing import List
 
 existing_ids = set()
+groups = set()
 
 def generate_random_id(length=6) -> str:
     chars = string.ascii_uppercase + string.digits
@@ -91,3 +92,27 @@ class Group:
     def __str__(self):
         return f"Group {self.group_name} ({self.group_id}) with members: {self.members} and {len(self.sub_groups)} subgroups"
 
+
+def add_group(group_name: str, group_owner_id: int):
+    if any(g.group_name.lower() == group_name.lower() for g in groups):
+        return
+    groups.add(Group(group_name, group_owner_id))
+
+
+def is_there_this_group(group_name: str):
+    return any(g.group_name.lower() == group_name.lower() for g in groups)
+
+def get_group_by_id(group_id: str) -> Group:
+    for g in groups:
+        if g.group_id.lower() == group_id.lower():
+            return g
+    return None
+
+def get_group_by_name(group_name: str) -> Group:
+    for g in groups:
+        if g.group_name.lower() == group_name.lower():
+            return g
+    return None
+
+def get_user_groups(user_id: int) -> List[Group]:
+    return list(filter(lambda g: g.is_member(user_id), groups))

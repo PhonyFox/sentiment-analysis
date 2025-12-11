@@ -1,0 +1,45 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <script src="https://js.puter.com/v2/"></script>
+    <script>
+        function fixMojibake(str) {
+            try {
+                return decodeURIComponent(escape(str));
+            } catch (e) {
+                return str;
+            }
+        }
+
+        async function translateFaToEn(text) {
+            const cleanText = fixMojibake(text);
+
+            // پرامپت دقیق برای جلوگیری از هرگونه متن اضافی
+            const prompt = `
+Translate the following Persian text into English.
+- Only return the translated text.
+- Do NOT add any introduction, notes, explanations, or warnings.
+- Do NOT use phrases like "Here is the translation of the Persian text."
+- Output must be exactly the English translation, nothing else.
+
+Persian text:
+${cleanText}
+`;
+
+            const response = await puter.ai.chat(prompt, { model: "gpt-4.1-nano" });
+
+            // پاک کردن احتمالی پیشوند اضافی (ایمنی)
+            let translation = response.replace(/^Here is the translation of the Persian text:\s*/i, "");
+
+            puter.print("<b>Input:</b> " + cleanText + "<br>");
+            puter.print("<b>Translation:</b> " + translation + "<br><br>");
+        }
+
+        // تست جملات
+        translateFaToEn("حاجی چه روز کیری بود");
+        translateFaToEn("مادرجنده عجب کصشعر میگفت بیناموس");
+    </script>
+</body>
+</html>

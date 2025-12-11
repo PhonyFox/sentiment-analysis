@@ -17,7 +17,6 @@ mongo_client = MongoClient("mongodb://localhost:27017/")
 db = mongo_client["telegram_db"]
 messages_collection = db["messages"]
 
-# دیکشنری برای جمع تعداد ایموجی‌ها و تعداد پیام‌ها
 emoji_count_total = defaultdict(int)
 emoji_msg_count = defaultdict(int)
 

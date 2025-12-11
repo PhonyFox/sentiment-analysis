@@ -8,9 +8,8 @@ with open(INPUT_FILE, "r", encoding="utf-8") as f:
 
 for line in lines:
     line = line.strip()
-    # اگر خط خالی نیست و با عدد شروع نمی‌شود (پس احتمالاً نام کاربریست)
     if line and not line[0].isdigit():
-        usernames.append("@" + line)  # اضافه کردن @ قبل از نام کاربری
+        usernames.append("@" + line)
 
 with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
     for u in usernames:

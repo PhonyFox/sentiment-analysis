@@ -70,7 +70,6 @@ plt.title("Average emotions per sender (Neutral excluded)")
 plt.legend(loc='upper center', bbox_to_anchor=(0.5, -0.15), ncol=4)
 plt.tight_layout()
 
-# 📂 ذخیره‌سازی با کیفیت بالا
 output_dir = "plots"
 os.makedirs(output_dir, exist_ok=True)
 output_path = os.path.join(output_dir, "average_emotions_per_sender.png")

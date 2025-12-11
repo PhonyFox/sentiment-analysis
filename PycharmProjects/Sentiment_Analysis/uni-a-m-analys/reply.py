@@ -26,7 +26,7 @@ for msg in all_messages:
     reply_to = msg.get("reply_to_msg_id")
     if reply_to:
         sender_id = id_to_sender.get(reply_to)
-        if sender_id in user_mapping:  # فقط کاربران مشخص‌شده
+        if sender_id in user_mapping:
             reply_counter[sender_id] += 1
 
 top_replies = [(user_mapping[uid], count) for uid, count in reply_counter.items()]
@@ -54,8 +54,6 @@ for msg in all_messages:
         original_sender = id_to_sender.get(reply_to)
         if original_sender in user_mapping and "😂" in text:
             laugh_counter_received[original_sender] += text.count("😂")
-
-# Laughs sent
 top_sent = [(user_mapping[uid], count) for uid, count in laugh_counter_sent.items()]
 top_sent.sort(key=lambda x: x[1], reverse=True)
 if top_sent:
@@ -67,8 +65,6 @@ if top_sent:
     plt.xticks(rotation=45)
     plt.tight_layout()
     plt.show()
-
-# Laughs received
 top_received = [(user_mapping[uid], count) for uid, count in laugh_counter_received.items()]
 top_received.sort(key=lambda x: x[1], reverse=True)
 if top_received:

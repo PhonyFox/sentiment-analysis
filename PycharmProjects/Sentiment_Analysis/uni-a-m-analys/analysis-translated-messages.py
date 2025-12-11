@@ -43,7 +43,7 @@ for msg in messages:
             sender_emotions[sender] = {}
         sender_emotions[sender][label] = sender_emotions[sender].get(label, 0) + score
         if label.lower() == "anger":
-            message_anger = score / total_score * 100  # درصد خشم در پیام
+            message_anger = score / total_score * 100
             anger_per_sender_percentage[sender].append(message_anger)
             if message_anger > max_angry_percentage:
                 max_angry_percentage = message_anger

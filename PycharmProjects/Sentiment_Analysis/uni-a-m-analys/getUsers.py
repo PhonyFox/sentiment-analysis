@@ -27,10 +27,8 @@ def extract_user_ids_from_file(input_file):
         for line in file:
             try:
                 data = json.loads(line.strip())
-                # استخراج آیدی عددی از متن پیام
                 text = data.get("text", "")
                 if "📌 ایدی عددی :" in text:
-                    # پیدا کردن آیدی عددی پس از "📌 ایدی عددی :"
                     start_idx = text.find("📌 ایدی عددی :") + len("📌 ایدی عددی :")
                     end_idx = text.find("\n", start_idx)
                     user_id = int(text[start_idx:end_idx].strip())
@@ -49,7 +47,6 @@ async def get_user_info(user_id):
     try:
         user = await client.get_entity(user_id)
 
-        # گرفتن اطلاعات از کاربر
         user_info = {
             "id": user.id,
             "first_name": user.first_name,
@@ -58,8 +55,6 @@ async def get_user_info(user_id):
             "phone": user.phone,
             "status": str(user.status) if user.status else "None"
         }
-
-        # ذخیره اطلاعات در فایل
         save_user_info(user_info)
         print(f"User info saved for user ID: {user_id}")
 
@@ -70,7 +65,6 @@ async def get_user_info(user_id):
 async def main():
     await client.start()
 
-    # خواندن آیدی‌ها از فایل `bot_messages.txt`
     input_file = "bot_messages.txt"
     user_ids = extract_user_ids_from_file(input_file)
 

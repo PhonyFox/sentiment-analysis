@@ -24,8 +24,6 @@ id_to_sender = {msg["id"]: msg.get("sender_id") for msg in all_messages}
 
 os.makedirs("plots/replies", exist_ok=True)
 os.makedirs("plots/laughs", exist_ok=True)
-
-# ---------------- Replies ----------------
 reply_counter = Counter()
 for msg in all_messages:
     reply_to = msg.get("reply_to_msg_id")
@@ -47,22 +45,19 @@ if top_replies:
     plt.tight_layout()
     plt.savefig("plots/replies/replies_received.png", dpi=300)
     plt.close()
-
-# ---------------- Laughs ----------------
 laugh_counter_sent = Counter()
 laugh_counter_received = Counter()
 for msg in all_messages:
     text = msg.get("text") or msg.get("message") or ""
     sender_id = msg.get("sender_id")
     if sender_id in user_mapping and "😂" in text:
-        laugh_counter_sent[sender_id] += 1  # هر پیام حاوی خنده فقط یک واحد
+        laugh_counter_sent[sender_id] += 1
     reply_to = msg.get("reply_to_msg_id")
     if reply_to:
         original_sender = id_to_sender.get(reply_to)
         if original_sender in user_mapping and "😂" in text:
-            laugh_counter_received[original_sender] += 1  # هر پیام حاوی خنده فقط یک واحد
+            laugh_counter_received[original_sender] += 1
 
-# Laughs sent
 top_sent = [(user_mapping[uid], count) for uid, count in laugh_counter_sent.items()]
 top_sent.sort(key=lambda x: x[1], reverse=True)
 if top_sent:
@@ -76,7 +71,6 @@ if top_sent:
     plt.savefig("plots/laughs/laughs_sent.png", dpi=300)
     plt.close()
 
-# Laughs received
 top_received = [(user_mapping[uid], count) for uid, count in laugh_counter_received.items()]
 top_received.sort(key=lambda x: x[1], reverse=True)
 if top_received:

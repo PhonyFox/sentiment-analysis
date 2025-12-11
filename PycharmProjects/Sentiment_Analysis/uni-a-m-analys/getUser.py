@@ -4,7 +4,6 @@ import logging
 
 BOT_TOKEN = "REDACTED_TELEGRAM_BOT_TOKEN"
 
-# تنظیمات logging
 logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO

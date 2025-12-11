@@ -16,7 +16,7 @@ for msg in messages:
         continue
     for e in emotions:
         label = e["label"].lower()
-        score = e["score"] * 100  # scale to 100
+        score = e["score"] * 100
         if label in exclude_labels:
             continue
         emotion_sums[label] += score
